@@ -1,4 +1,4 @@
-from packaging import version
+from xai_sdk._vendor.packaging import version
 
 import google.protobuf
 
