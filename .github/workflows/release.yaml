@@ -135,9 +135,9 @@ jobs:
           echo "NEW_VERSION=$NEW_VERSION"
           echo "LATEST_VERSION=$LATEST_VERSION"
 
-          uv run --with packaging python -c "
+          PYTHONPATH=src uv run python -c "
           import os
-          from packaging import version
+          from xai_sdk._vendor.packaging import version
 
           new_version = os.environ['NEW_VERSION']
           latest_version = os.environ['LATEST_VERSION']

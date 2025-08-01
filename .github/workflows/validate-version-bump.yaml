@@ -48,9 +48,9 @@ jobs:
           echo "New version: $NEW_VERSION"
 
           # Compare versions semantically to ensure the new version is greater
-          uv run python -c "
+          PYTHONPATH=src uv run python -c "
           import os
-          from packaging import version
+          from xai_sdk._vendor.packaging import version
 
           previous_version = os.environ['PREVIOUS_VERSION']
           new_version = os.environ['NEW_VERSION']
